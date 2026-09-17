@@ -1,0 +1,1 @@
+module XvidCore { header "XvidCore.h" export * }

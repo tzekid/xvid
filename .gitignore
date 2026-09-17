@@ -10,3 +10,11 @@ data/
 *.log
 logs/
 .run/
+
+# Native generated builds and personal signing settings
+ios/build/
+ios/Local.xcconfig
+*.xcuserstate
+xcuserdata/
+
+.tools/
