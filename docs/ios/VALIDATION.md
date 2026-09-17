@@ -20,7 +20,7 @@
 
 ## Physical-device and provider limits
 
-The initial install attempt reached the paired iPhone but iOS refused to mount its developer image while the device was locked. A successful signing/build is not an installed or physically qualified app. Installation status and final test counts are recorded in the delivery note.
+After the phone was unlocked, installation of the signed Release app and embedded Share extension succeeded. The app launched successfully on the physical iPhone, and a subsequent device process query confirmed it remained running. Live provider downloads and background scheduling on hardware are not yet qualified.
 
 These checks remain manual on the real phone:
 
