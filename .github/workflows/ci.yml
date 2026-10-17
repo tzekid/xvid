@@ -27,7 +27,7 @@ jobs:
 
       - uses: mlugg/setup-zig@v2
         with:
-          version: 0.17.0
+          version: 0.18.0-dev.253+16d31ceed
 
       - name: Verify
         run: |

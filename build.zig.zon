@@ -2,7 +2,7 @@
     .name = .xvid,
     .version = "1.0.0",
     .fingerprint = 0x21533622f951fa9f,
-    .minimum_zig_version = "0.17.0",
+    .minimum_zig_version = "0.18.0-dev.253+16d31ceed",
     .dependencies = .{},
     .paths = .{
         "build.zig",
