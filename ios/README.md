@@ -10,8 +10,8 @@ If Photos access is denied, the validated original remains available under Downl
 
 ## Build on this Mac
 
-1. Install full Xcode and the iOS platform, accept its license, and sign in under Settings → Accounts. The current setup uses Xcode 27.0 and an iOS 26.4 simulator.
-2. Use the exact Zig revision from `.zigversion`. `scripts/ios_build_core.sh` looks for `.tools/zig-<revision>/zig`, then `zig` on PATH; `ZIG=/path/to/zig` overrides it. Download the matching Apple Silicon build from ziglang.org and verify its Minisign signature with the official Zig release key before installing it. The toolchain installed on this Mac was signature-verified.
+1. Install full Xcode and the iOS platform, accept its license, and sign in under Settings → Accounts.
+2. Use the exact Zig revision from `.zigversion`. `scripts/ios_build_core.sh` looks for `.tools/zig-<revision>/zig`, then `zig` on PATH; `ZIG=/path/to/zig` overrides it. Download the matching Apple Silicon build from ziglang.org and verify its Minisign signature with the official Zig release key before installing it.
 3. From the repository root:
 
    ```sh
@@ -74,4 +74,4 @@ Run the existing `zig build test -Doptimize=ReleaseSafe` and Linux `zig build e2
 - PhotoKit add-only access avoids reading the user's library. Media and transfer records use App Group file protection and are excluded from backups. Provider URLs/tokens/bodies are not logged. Completed/cancelled records age out after seven days; originals retained for export remain until explicitly handled.
 - Automated tests prove the C/Swift/Zig path, native file validation/Photos import, error handling and native share presentation. They use a deterministic URLSession transport for media, so they do not prove real-device background scheduling or current provider availability.
 
-See `../docs/ios/SPEC.md`, `PLAN.md`, and `VALIDATION.md` for architecture and qualification status.
+See the [native design](../docs/ios/SPEC.md), [implementation plan](../docs/ios/PLAN.md) and [validation results](../docs/ios/VALIDATION.md).

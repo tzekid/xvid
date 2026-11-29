@@ -2,58 +2,76 @@
 
 **Paste a link. Keep the original.**
 
-Xvid saves videos and photos from public X and Instagram posts. It picks the best
-available quality for you, so most downloads start with a single paste.
+Xvid saves videos and photos from public X and Instagram posts. Paste a link on
+the web, or send it to Xvid from the iPhone Share Sheet. Both use the same Zig
+code to find the available originals. On iPhone, that code runs on the phone.
 
-**[Open Xvid](https://xvid.plosca.ru/)** · [Run it yourself](docs/DEVELOPMENT.md)
-
-<p align="center">
-  <img src="docs/images/xvid-home.png" width="608" alt="Xvid’s start screen: a link field, an optional resolution switch, and a large Paste button.">
-</p>
-
-## A short path from link to file
-
-Leave **Choose resolution** off to get the best available version. Turn it on
-when you want a smaller file, then tap the resolution you want. Xvid keeps your
-link in place, so you can try another size without starting over.
+**[Open the web app](https://xvid.plosca.ru/)** · [Build for iPhone](ios/README.md) · [Run the server](docs/DEVELOPMENT.md)
 
 <p align="center">
-  <img src="docs/images/xvid-download.png" width="900" alt="A completed Xvid download, with the original link retained, Share and Download controls, and a video preview.">
+  <img src="docs/images/xvid-home.png" width="608" alt="Xvid's web start screen with a link field, a Choose resolution switch and a Paste button.">
 </p>
 
-On iPhone, the save button opens the familiar sharing options. Posts with several
-photos can be saved together; on desktop, **Download all** puts a post’s files
-into one ZIP. For an Instagram carousel, you choose the photo or video you want.
+## On the web
 
-## Keep the quality
+Paste a post link to get the best available version. Turn on **Choose resolution**
+to pick a smaller video. The link stays in the field so you can try another size.
+For an X post with several photos, **Download all** saves a ZIP on desktop.
+For an Instagram carousel, pick the photo or video you want.
 
-Xvid doesn’t recompress the file you choose. For X downloads, the server finds
-the available versions and your browser gets the media directly from X. The
-video doesn’t need to make a detour through the server’s disk first.
+<p align="center">
+  <img src="docs/images/xvid-download.png" width="900" alt="A completed web download with the original link, Share and Download controls, and a video preview.">
+</p>
 
-Instagram uses the existing server download path. Temporary download pages
-expire automatically; Xvid isn’t a permanent media library.
+One Zig server resolves the post and serves the result page. For an X original,
+your browser downloads the file directly from X. The video or photo never passes
+through the server's disk. For Instagram, the server downloads the selected
+item and serves it from the temporary result page. Result pages expire.
 
-<details>
-<summary>Availability and larger files</summary>
+## On iPhone
 
-Xvid works with public posts. Private posts, login walls, and provider restrictions
-can prevent a download; Instagram Stories and profiles aren’t supported.
+Choose **Xvid** in the system Share Sheet, or paste the link into the SwiftUI app.
+A single item starts downloading immediately. An Instagram carousel opens an
+item picker. The app and Share Extension both link the Zig resolver and use
+URLSession to fetch the file from the provider. Neither needs an Xvid server.
 
-Preparing a file for browser download or sharing is limited to 64 MiB. ZIPs share
-that limit across their files. For larger videos, **Download** can stream to a
-file in browsers with a file picker, up to 4 GiB. Other browsers open the original
-so you can use their own save controls. The exact saving options depend on your
-browser and device.
+Xvid asks PhotoKit for add-only access to save the original to Photos. If you
+decline, open **Downloads** in the app and choose **Export original**.
 
-</details>
+The iOS 17+ app is a development build. It has been installed and launched on an
+iPhone. Live provider downloads and background completion on hardware still need
+testing. There is no TestFlight or App Store release.
+[Build and install](ios/README.md) · [Device and simulator results](docs/ios/VALIDATION.md)
 
-## Run your own copy
+## Where the file goes
 
-The web app is a Zig server with ordinary HTML, CSS, and JavaScript. It resolves
-posts itself, which keeps the path from pasting a link to saving a file short.
+Both builds compile the provider code in [src/x.zig](src/x.zig) and
+[src/instagram.zig](src/instagram.zig). The native build exposes it to Swift
+through [src/native.zig](src/native.zig).
 
-To build or run it on Linux, start with the [development guide](docs/DEVELOPMENT.md).
-For a hosted installation, see [operations and deployment](OPERATIONS.md).
-The provider notes explain how the [X](docs/x/UPSTREAM.md) and
-[Instagram](docs/instagram/UPSTREAM.md) integrations work.
+```text
+                         Resolver runs on       Media travels from
+Web app                  Zig server             X CDN ──────────► browser
+                                                Instagram CDN ──► server ──► browser
+
+iPhone app or extension  iPhone                 X or Instagram CDN ──► iPhone ──► Photos
+```
+
+## What it does not do
+
+- Xvid works with public post links. Private posts, login walls and provider
+  restrictions can prevent a download. Instagram profiles and Stories are
+  outside its scope.
+- Choosing a resolution selects a file the provider already offers. The app
+  does not recompress it.
+- Browser preparation for an X download or share is limited to 64 MiB, including
+  all files in a ZIP. For larger X videos, **Download** can stream up to 4 GiB
+  to disk in desktop browsers with a File System Access save picker. Other
+  browsers open the original and use their own save controls.
+
+## Development and operations
+
+- [Build, run and test the web app on Linux](docs/DEVELOPMENT.md)
+- [Build the iOS core, app and Share Extension](ios/README.md)
+- [Deploy, back up and roll back the server](OPERATIONS.md)
+- Provider notes for [X](docs/x/UPSTREAM.md) and [Instagram](docs/instagram/UPSTREAM.md)
