@@ -1872,3 +1872,20 @@ test "media redirects resolve without retaining credentials or fragments" {
     try std.testing.expectEqualStrings("https://video.twimg.com/a/next.mp4?tag=1", resolved);
     try std.testing.expectError(error.InvalidRedirect, resolveRedirect(allocator, "https://video.twimg.com/file.mp4", "https://user:secret@video.twimg.com/file.mp4\n"));
 }
+
+/// Transport-independent provider operations shared by native hosts and the server.
+pub const Protocol = struct {
+    pub const bearer = "Bearer " ++ public_bearer;
+    pub const agent = user_agent;
+    pub const graphql = normalizeGraphql;
+    pub const syndication = normalizeSyndication;
+    pub const graphqlRequestUrl = graphqlUrl;
+    pub const token = syndicationToken;
+    pub const encode = percentEncode;
+    pub const terminalError = finalWithoutSyndication;
+    pub const resolutionError = finalResolutionError;
+    pub const retryable = retryableMetadataFailure;
+    pub fn mediaAllowed(raw: []const u8, video: bool) bool {
+        return validMediaRequestUrl(&Config{}, raw, if (video) .video else .photo);
+    }
+};

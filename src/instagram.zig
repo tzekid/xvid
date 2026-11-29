@@ -731,3 +731,16 @@ test "Instagram signed URLs are preserved and unrelated recommendations ignored"
     try std.testing.expect(!allowedUrl(&config, "https://s.cdninstagram.com.attacker.test/x", false));
     try std.testing.expect(!allowedUrl(&config, "http://127.0.0.1/x", false));
 }
+
+/// Transport-independent operations; no socket or subprocess is used by these APIs.
+pub const Protocol = struct {
+    pub const page = parsePage;
+    pub const token = tokenAfter;
+    pub const status = checkStatus;
+    pub const accessRedirect = rejectAccessRedirect;
+    pub const redirect = redirectUrl;
+    pub const encode = percentEncode;
+    pub const query_id = document_id;
+    pub const app_id = web_app_id;
+    pub const user_agent = agent;
+};

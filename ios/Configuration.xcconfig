@@ -1,0 +1,9 @@
+IPHONEOS_DEPLOYMENT_TARGET = 17.0
+SWIFT_VERSION = 5.0
+SWIFT_STRICT_CONCURRENCY = complete
+TARGETED_DEVICE_FAMILY = 1,2
+XVID_BUNDLE_PREFIX = ru.plosca.xvid
+XVID_APP_GROUP = group.ru.plosca.xvid
+CODE_SIGN_STYLE = Automatic
+#include? "Local.xcconfig"
+ARCHS = arm64
